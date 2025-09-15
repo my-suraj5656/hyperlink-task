@@ -1,0 +1,47 @@
+const validatorRules = {
+  signupValidation: {
+    login_type: "required|in:N,F,G,A",
+    social_id: "string",
+    first_name: "required|string",
+    last_name: "required|string",
+    email: "required|email",
+    password: "required|string|min:6",
+    country_code: "string",
+    phone: "string",
+    dob: "required|date",
+    gender: "string|in:Male,Female,Other",
+    latitude: "string",
+    longitude: "string",
+    profile_image: "string",
+    last_login: "date",
+    login_status: "boolean",
+    status: "boolean",
+    ip: "string",
+    app_version: "string",
+    is_deleted: "boolean",
+  },
+  loginValidation: {
+    email: "required|email",
+    password: "required|string|min:6",
+    device_type: "string",
+    device_token: "string",
+    device_name: "string",
+    model_name: "string",
+    uuid: "string",
+    os_version: "string",
+    ip: "string",
+  },
+  postValidation: {
+    user_id: "required|string",
+    mediaUrl: "required|url|string",
+    mediaType: "string|in:image,video",
+    caption: "required|string|max:2200",
+  },
+  updatePostValidation: {
+    mediaUrl: "string|url",
+    mediaType: "string|in:image,video",
+    caption: "string|max:2200",
+  },
+};
+
+export default validatorRules;

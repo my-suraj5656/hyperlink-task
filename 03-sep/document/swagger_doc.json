@@ -1,0 +1,290 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Connectifify API Documentation",
+    "version": "1.0.0",
+    "description": "API documentation for Connectifify project (MongoDB + Encrypted Payloads). All request bodies must be encrypted before sending and passed inside the `data` key."
+  },
+  "host": "localhost:5000",
+  "basePath": "/api/v1",
+  "schemes": ["http"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+
+  "paths": {
+    "/auth/encrypt": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Encrypt Payload",
+        "description": "Takes a plain JSON payload and returns an encrypted string. This is mainly for testing/demo purposes.",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "email": {
+                  "type": "string",
+                  "example": "ananya.singh@example.com"
+                },
+                "password": { "type": "string", "example": "ananyaPass#2025" },
+                "device_type": { "type": "string", "example": "A" },
+                "device_name": {
+                  "type": "string",
+                  "example": "Samsung Galaxy S21"
+                },
+                "model_name": { "type": "string", "example": "SM-G991B" },
+                "uuid": {
+                  "type": "string",
+                  "example": "123e4567-e89b-12d3-a456-426614174000"
+                },
+                "os_version": { "type": "string", "example": "Android 13" },
+                "ip": { "type": "string", "example": "192.168.1.15" }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Encrypted successfully",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": { "type": "integer", "example": 200 },
+                "message": {
+                  "type": "string",
+                  "example": "Encrypted successfully"
+                },
+                "data": {
+                  "type": "string",
+                  "example": "AQaFEWJ9zhGWMJDuSAxfQ6NG9adwm9SMPHAv7Q9XSxDpQ0EXEE7Y8XoVGd7u9yWPtKbsAbZtc0HNvZa0/..."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/auth/signup": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "User Signup",
+        "description": "Signup API. Accepts encrypted JSON inside the `data` field.",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string",
+                  "example": "ENCRYPTED_STRING_HERE"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Signup successful",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": { "type": "integer", "example": 200 },
+                "message": {
+                  "type": "string",
+                  "example": "Signup Successfully"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+
+    "/auth/login": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "User Login",
+        "description": "Login API. Accepts encrypted JSON inside the `data` field.",
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "data": {
+                  "type": "string",
+                  "example": "ENCRYPTED_STRING_HERE"
+                }
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Login successful",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": { "type": "integer", "example": 200 },
+                "message": {
+                  "type": "string",
+                  "example": "Login successfully"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "token": { "type": "string", "example": "JWT_TOKEN_HERE" },
+                    "user": { "type": "object" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/auth/logout": {
+      "post": {
+        "tags": ["Auth"],
+        "summary": "Logout",
+        "description": "Logout user. Requires a valid JWT token in headers.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "type": "string",
+            "required": true,
+            "example": "Bearer JWT_TOKEN_HERE"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Logout successful",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": { "type": "integer", "example": 200 },
+                "message": {
+                  "type": "string",
+                  "example": "Logout successfully"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/user/getprofile": {
+      "get": {
+        "tags": ["User"],
+        "summary": "Get User Profile",
+        "description": "Fetch user profile. Requires a valid JWT token in headers.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "type": "string",
+            "required": true,
+            "example": "Bearer JWT_TOKEN_HERE"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Profile fetched",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": { "type": "integer", "example": 200 },
+                "message": {
+                  "type": "string",
+                  "example": "User details found successfully"
+                },
+                "data": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/user/getallusers": {
+      "get": {
+        "tags": ["User"],
+        "summary": "Get All Users",
+        "description": "Fetch all users. Requires JWT.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "type": "string",
+            "required": true,
+            "example": "Bearer JWT_TOKEN_HERE"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "All users fetched successfully",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": { "type": "integer", "example": 200 },
+                "message": {
+                  "type": "string",
+                  "example": "All users fetched successfully"
+                },
+                "data": { "type": "array", "items": { "type": "object" } }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "/user/userbyid": {
+      "get": {
+        "tags": ["User"],
+        "summary": "Get User By Id",
+        "description": "Fetch a user by ID. Requires JWT.",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Authorization",
+            "type": "string",
+            "required": true,
+            "example": "Bearer JWT_TOKEN_HERE"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User fetched successfully",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": { "type": "integer", "example": 200 },
+                "message": {
+                  "type": "string",
+                  "example": "User fetched successfully"
+                },
+                "data": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
